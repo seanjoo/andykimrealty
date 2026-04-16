@@ -1,0 +1,25 @@
+# Private credentials
+PRIVATE_README.md
+andykimrealty.com/config.php
+dmvshortsale.com/config.php
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Uploads (user content)
+uploads/
+
+# Docker volumes
+docker/mysql_data/
+
+# Environment overrides
+.env
+.user.ini

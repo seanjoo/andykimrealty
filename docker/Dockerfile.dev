@@ -1,0 +1,46 @@
+# ============================================================
+# Dev container: Apache + PHP 8.4 only (no MySQL)
+# Used with docker-compose alongside a separate MySQL container
+# ============================================================
+FROM php:8.4-apache
+
+# ── System packages ─────────────────────────────────────────
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+        libzip-dev libonig-dev \
+        unzip curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# ── PHP extensions ──────────────────────────────────────────
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg && \
+    docker-php-ext-install pdo_mysql mysqli gd zip mbstring
+
+# ── Apache modules ──────────────────────────────────────────
+RUN a2enmod rewrite
+
+# ── Disable default site ────────────────────────────────────
+RUN a2dissite 000-default.conf || true
+
+# ── Copy application code ──────────────────────────────────
+COPY shared/              /var/www/shared/
+COPY andykimrealty.com/    /var/www/andykimrealty.com/
+COPY dmvshortsale.com/    /var/www/dmvshortsale.com/
+# seed data is already inside the site directories above
+
+# ── Copy Docker config files ───────────────────────────────
+COPY docker/apache-vhosts.conf /etc/apache2/sites-enabled/vhosts.conf
+COPY docker/php.ini            /usr/local/etc/php/conf.d/custom.ini
+
+# ── Environment variables ──────────────────────────────────
+ENV DB_HOST=db \
+    DB_USER=akr_user \
+    DB_PASS=AKR!test2026#db \
+    DB_NAME=andykimrealty \
+    MAIL_MODE=log \
+    SHARED_PATH=/var/www/shared \
+    MIGRATION_KEY=testmigrate
+
+EXPOSE 80 81
+
+CMD ["apache2-foreground"]

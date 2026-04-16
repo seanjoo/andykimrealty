@@ -1,0 +1,2 @@
+ALTER TABLE properties ADD COLUMN latitude DECIMAL(10,7) NULL;
+ALTER TABLE properties ADD COLUMN longitude DECIMAL(10,7) NULL;

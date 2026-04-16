@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS properties (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    price DECIMAL(12,2) NOT NULL,
+    beds INT NOT NULL,
+    baths DECIMAL(4,1) NOT NULL,
+    sqft INT,
+    description TEXT,
+    features TEXT,
+    address VARCHAR(255),
+    city VARCHAR(100),
+    state VARCHAR(50),
+    zip_code VARCHAR(20),
+    image VARCHAR(255),
+    is_featured TINYINT(1) DEFAULT 0,
+    status ENUM('active','sold','under_contract') DEFAULT 'active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_featured (is_featured),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

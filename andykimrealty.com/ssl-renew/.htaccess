@@ -1,0 +1,24 @@
+# Deny all web access to SSL renewal scripts
+# Only accessible via cron (CLI) or with secret key parameter
+<FilesMatch "\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow renew.php to be accessed via web (with key parameter)
+<Files "renew.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Allow install.php temporarily (delete after setup)
+<Files "install.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Block access to data directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^data/ - [F,L]
+</IfModule>
